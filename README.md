@@ -47,6 +47,14 @@ To rename the business, change `brandName`, `brandSuffix`, and `fullBrandName` t
 
 Projects are **previous founder work**, not studio clients. Preserve role attribution, especially the community-built Hyperlane MCP distinction. Founder experience is separate from studio clients and testimonials. See `docs/ASSET_SOURCES.md` for provenance and `docs/DEVIN_PROMPT.md` for the original brief.
 
+## Typography and visual rules
+
+`app/globals.css` defines a shared, rem-based type scale: 18px body, 17px card copy, 24px card titles, 44px section headings, and a 72px hero at the default browser font size. Section headings become 32px and the hero becomes 40px on mobile; tablet hero text is 56px. Buttons and action links are 1px smaller than their surrounding text. Inter is the only page typeface; body is 400, headings are 400 or 500, and headings are never italic.
+
+Headings use balanced wrapping, tight line spacing and restrained negative tracking. Sections share 96px vertical padding on desktop and 72px on mobile. Keep these roles rather than adding one-off font sizes, decorative labels, badges or repeated primary buttons. The header has a plain Contact link, the hero has one Services link, and the contact section has the sole primary conversation button; copying the email remains a separate utility.
+
+Use authentic founder/event photographs and original project media, never generic stock imagery. Existing project artwork identifies the actual work; it is not decorative stock photography. Asset provenance is in `docs/ASSET_SOURCES.md`.
+
 ## Add verified X testimonials
 
 Keep the JSON array empty until original posts and excerpts have been verified. Each record follows this type (these comments are field instructions, not publishable sample endorsements):
@@ -91,4 +99,4 @@ Alternatively, enable `showTestimonialPlaceholders` in the config during develop
 
 The approved mockup supplies layout direction, not production text or photographs. Original work images use `next/image`, preserve aspect ratios, and load lazily below the fold. Eda’s original portrait appears only in About. No invented client marks, pricing, team, quotes, or domain are included.
 
-The chosen palette is dark (`#101110`) with warm-sand accents (`#E8D5B0`), including the favicon and sharing image. The compact, centered floating header follows Eda’s Skroll reference, adapted to the dark theme with a sand contact button.
+The chosen palette is dark (`#101110`) with warm-sand accents (`#E8D5B0`), including the favicon and sharing image. The compact, centered floating header follows Eda’s Skroll reference, adapted to the dark theme with plain navigation and no duplicate conversation button.

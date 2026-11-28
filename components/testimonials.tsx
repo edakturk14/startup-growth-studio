@@ -202,8 +202,8 @@ export function Testimonials({
     >
       <div className="section-heading">
         <div>
-          <span className="eyebrow">Feedback on our founder’s work.</span>
           <h2>In their words.</h2>
+          <p>Feedback on our founder’s work.</p>
         </div>
         {playableColumns.length > 0 && (
           <button

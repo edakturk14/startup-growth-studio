@@ -56,10 +56,6 @@ export function Services() {
     >
       <div className="services-intro">
         <h2 id="services-title">How we help</h2>
-        <div className="services-progress" aria-hidden="true">
-          <span key={active}>{String(active + 1).padStart(2, "0")}</span>
-          <span>/ {String(services.length).padStart(2, "0")}</span>
-        </div>
       </div>
       <div className="services-list">
         {services.map((service, index) => (
@@ -68,9 +64,6 @@ export function Services() {
             data-active={active === index}
             key={service.title}
           >
-            <span className="service-index" aria-hidden="true">
-              0{index + 1}
-            </span>
             <div>
               <h3>{service.title}</h3>
               <p>{service.description}</p>

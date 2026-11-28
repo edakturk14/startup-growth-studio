@@ -30,9 +30,6 @@ export default function Home() {
             We help startups grow through community, content, and strategy.
           </p>
           <div className="hero-actions">
-            <a href="#contact" className="button button-primary">
-              Let’s talk <Arrow diagonal />
-            </a>
             <a href="#services" className="underlined-link">
               Explore our services <Arrow />
             </a>
@@ -61,7 +58,6 @@ export default function Home() {
               />
             </div>
             <div className="about-copy">
-              <span className="eyebrow">About the studio</span>
               <h2>Hi, I’m {site.founder.firstName}!</h2>
               <p>
                 I’m the founder of {site.brandName}. I work with startups on
@@ -75,7 +71,7 @@ export default function Home() {
                 developer programs and bring people together to build.
               </p>
               <div className="experience">
-                <span className="eyebrow">Experience</span>
+                <h3 className="experience-title">Experience</h3>
                 <ul aria-label="Professional experience">
                   {experience.map((company) => (
                     <li key={company.name}>
@@ -128,7 +124,6 @@ export default function Home() {
               <Wordmark />
             </a>
             <div className="footer-location">
-              <span className="location-dot" />
               {site.location}
             </div>
             {Object.entries(site.socialLinks).length > 0 && (
@@ -145,7 +140,6 @@ export default function Home() {
                 ))}
               </nav>
             )}
-            <span className="footer-name">{site.fullBrandName}</span>
           </footer>
         </div>
       </main>

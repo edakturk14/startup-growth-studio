@@ -26,7 +26,6 @@
 .footer-socials {
   display: flex;
   gap: 16px;
-  font-size: 11px;
   color: var(--muted);
 }
 .quote-wall {
@@ -92,10 +91,47 @@
   --accent-fg: #231e16;
   --radius: 8px;
   --font: var(--font-inter), Arial, sans-serif;
+  /* One shared scale: body 18px; card/UI copy one step (1px) smaller. */
+  --text-body: 1.125rem;
+  --text-small: calc(var(--text-body) - 0.0625rem);
+  --text-title: 1.5rem;
+  --text-section: 2.75rem;
+  --text-hero: 4.5rem;
+  --section-space: 96px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
   --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
   --image-outline: oklch(1 0 0 / 0.1);
+}
+/* Keep role sizes here rather than inventing new values per component. */
+h2 { font-size: var(--text-section); }
+h3, .project-title, .wordmark-name, .experience-title {
+  font-size: var(--text-title);
+}
+.hero h1 { font-size: var(--text-hero); }
+.project-card, .quote-card, .desktop-nav, .mobile-nav,
+.footer-location, .footer-socials, .experience ul, .carousel-hint,
+.carousel-count, .copy-feedback, .preview-notice {
+  font-size: var(--text-small);
+}
+.button, .playback-button, .text-button, .underlined-link, .project-details a {
+  font-size: calc(1em - 0.0625rem);
+}
+.project-select { font-size: inherit; }
+p { text-wrap: pretty; }
+.wordmark-name { white-space: nowrap; letter-spacing: -0.02em; }
+.project-title { text-wrap: balance; }
+.faq-item h3 { font-size: var(--text-body); }
+.experience-title { font-weight: 400; }
+@media (max-width: 1050px) {
+  :root { --text-hero: 3.5rem; }
+}
+@media (max-width: 700px) {
+  :root {
+    --text-hero: 2.5rem;
+    --text-section: 2rem;
+    --section-space: 72px;
+  }
 }
 @theme inline {
   --font-sans: var(--font-inter);
@@ -115,8 +151,9 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 button,
@@ -158,14 +195,10 @@ h1,
 h2,
 h3 {
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.045em;
-}
-h2 {
-  font-size: 30px;
-}
-h3 {
-  font-size: 20px;
+  font-style: normal;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 button,
 svg {
@@ -179,18 +212,9 @@ svg {
   width: min(1160px, calc(100% - 96px));
   margin-inline: auto;
 }
-.eyebrow {
-  display: block;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--muted);
-}
 .section {
   border-top: 1px solid var(--border);
-  padding: 56px 0;
+  padding-block: var(--section-space);
 }
 .section-heading {
   display: flex;
@@ -202,13 +226,6 @@ svg {
 .section-heading p {
   margin-top: 9px;
   color: var(--muted);
-  font-size: 16px;
-}
-.section-index {
-  align-self: flex-start;
-  padding-top: 10px;
-  font-size: 10px;
-  white-space: nowrap;
 }
 .button {
   min-height: 46px;
@@ -219,8 +236,7 @@ svg {
   padding: 10px 19px 10px 21px;
   border: 1px solid transparent;
   border-radius: 6px;
-  font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.4;
   transition:
     background 0.18s,
@@ -232,12 +248,10 @@ svg {
 }
 .button svg,
 .underlined-link svg,
-.header-contact svg,
 .project-details a svg {
   transition: transform 0.2s var(--ease-out);
 }
 .underlined-link {
-  font-size: 14px;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -279,7 +293,6 @@ svg {
   padding-inline: 8px;
   border-radius: 4px;
 }
-.site-header .wordmark-name { font-size: 23px; }
 .site-header .brand-mark { width: 27px; }
 .wordmark {
   display: inline-flex;
@@ -293,23 +306,13 @@ svg {
   align-items: flex-end;
 }
 .wordmark-name {
-  font-size: 29px;
-  letter-spacing: -1.4px;
-  font-weight: 550;
+  font-weight: 500;
 }
 .brand-mark { color: var(--accent); }
-.wordmark-suffix {
-  font-size: 8px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  margin-top: 7px;
-  margin-right: 1px;
-}
 .desktop-nav {
   display: flex;
   align-items: center;
   gap: 22px;
-  font-size: 13px;
   color: var(--muted);
 }
 .desktop-nav a {
@@ -320,22 +323,6 @@ svg {
   justify-content: center;
   transition: color 0.2s;
 }
-.header-contact {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  border: 1px solid var(--accent);
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--accent-fg);
-  padding: 8px 12px;
-  font-size: 13px;
-  white-space: nowrap;
-  transition:
-    border-color 0.2s,
-    background 0.18s,
-    transform 0.16s var(--ease-out);
-}
 .menu-toggle,
 .mobile-nav {
   display: none;
@@ -343,23 +330,20 @@ svg {
 .hero {
   position: relative;
   text-align: center;
-  padding-top: 100px;
-  padding-bottom: 86px;
+  padding-top: 112px;
+  padding-bottom: var(--section-space);
 }
 .hero h1 {
-  font-size: clamp(48px, 5vw, 68px);
   line-height: 1.08;
-  max-width: 780px;
+  max-width: 900px;
   margin-inline: auto;
-  letter-spacing: -0.055em;
   text-wrap: balance;
 }
 .hero-emphasis { color: var(--accent); }
 .hero-copy {
-  max-width: 525px;
+  max-width: 34rem;
   margin: 23px auto 0;
-  font-size: 17px;
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--muted);
 }
 .hero-actions {
@@ -376,47 +360,21 @@ svg {
   gap: 70px;
 }
 .services-intro { position: sticky; top: 128px; }
-.services-progress { display: none; }
-.service-story.enhanced .services-progress {
-  display: flex;
-  gap: 14px;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 26px;
-}
-.services-progress span:first-child {
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-  animation: service-count 0.2s var(--ease-out);
-}
-@keyframes service-count {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
-}
 .service {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
-  gap: 20px;
   min-height: 218px;
   padding: 36px 0;
   border-top: 1px solid var(--border);
   transition: border-color 0.22s;
 }
 .service:first-child { border-top: 0; padding-top: 8px; }
-.service-index {
-  font-size: 11px;
-  color: var(--accent);
-  padding-top: 7px;
-}
 .service h3 {
-  font-size: 27px;
   line-height: 1.25;
   margin-bottom: 14px;
   transition: color 0.22s;
 }
 .service p {
   color: var(--muted);
-  font-size: 15px;
   line-height: 1.8;
   max-width: 395px;
 }
@@ -431,24 +389,18 @@ svg {
 @media (prefers-reduced-motion: reduce) {
   .services-intro { position: static; }
 }
-.work-section {
-  padding-bottom: 28px;
-}
 .work-section > .section-heading {
   margin-bottom: 25px;
 }
 .carousel-toolbar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   margin-bottom: 23px;
 }
 .carousel-hint {
-  font-size: 11px;
-  color: var(--muted);
-}
-.carousel-hint span {
   color: var(--muted);
 }
 .carousel-controls {
@@ -476,7 +428,6 @@ svg {
 }
 .playback-button {
   padding: 5px 11px;
-  font-size: 11px;
 }
 .icon-button {
   width: 44px;
@@ -561,15 +512,11 @@ svg {
   transform: translateY(0);
 }
 .project-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
+  display: block;
   padding: 17px 1px 0;
 }
 .project-title {
   display: block;
-  font-size: 18px;
-  letter-spacing: -0.025em;
   font-weight: 500;
   transition: color 0.18s;
 }
@@ -577,34 +524,20 @@ svg {
 .project-card.show-details .project-title {
   color: var(--accent);
 }
-.project-category {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-.project-number {
-  font-size: 10px;
-  color: var(--muted);
-  padding-top: 4px;
-}
 .project-details {
   padding-top: 15px;
-  min-height: 200px;
-  font-size: 13px;
+  min-height: 15rem;
   color: var(--muted);
   line-height: 1.7;
 }
 .project-role {
   color: var(--accent);
-  font-size: 11px;
   margin-bottom: 8px;
 }
 .project-details a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
   color: var(--text);
   margin-top: 13px;
   text-decoration: underline;
@@ -646,10 +579,6 @@ svg {
   justify-content: flex-end;
   padding-top: 5px;
 }
-.carousel-count {
-  font-size: 11px;
-  letter-spacing: 0.05em;
-}
 .carousel-count span {
   color: var(--muted);
   margin-left: 7px;
@@ -669,7 +598,6 @@ svg {
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::marker { content: ""; }
 .faq-item h3 {
-  font-size: 19px;
   font-weight: 400;
   line-height: 1.5;
   transition: color 0.18s;
@@ -700,14 +628,12 @@ svg {
   max-width: 760px;
   padding: 0 35px 28px 0;
   color: var(--muted);
-  font-size: 15px;
   line-height: 1.85;
 }
 .about-section {
   display: grid;
   grid-template-columns: 270px 1fr;
   gap: 64px;
-  padding-block: 60px;
 }
 .founder-image {
   position: relative;
@@ -728,17 +654,11 @@ svg {
   padding-top: 5px;
   max-width: 660px;
 }
-.about-copy > .eyebrow {
-  color: var(--accent);
-  margin-bottom: 13px;
-}
 .about-copy h2 {
   margin-bottom: 19px;
-  font-size: 30px;
 }
 .about-copy > p {
   color: var(--muted);
-  font-size: 15px;
   line-height: 1.85;
 }
 .about-copy > p + p {
@@ -747,9 +667,6 @@ svg {
 .experience {
   margin-top: 30px;
 }
-.experience > .eyebrow {
-  font-size: 9px;
-}
 .experience ul {
   display: flex;
   flex-wrap: wrap;
@@ -757,8 +674,6 @@ svg {
   list-style: none;
   margin: 15px 0 0;
   padding: 0;
-  font-size: 13px;
-  letter-spacing: -0.025em;
 }
 .experience li {
   display: flex;
@@ -776,18 +691,9 @@ svg {
 }
 .contact-section {
   text-align: center;
-  padding-block: 72px 54px;
-}
-.contact-section > .eyebrow {
-  color: var(--accent);
-  margin-bottom: 22px;
-}
-.contact-section h2 {
-  font-size: 34px;
 }
 .contact-section > p {
   color: var(--muted);
-  font-size: 17px;
   margin-top: 14px;
 }
 .contact-section .button {
@@ -808,44 +714,27 @@ svg {
   border: 0;
   padding: 8px;
   min-height: 44px;
-  font-size: 13px;
   transition: color 0.18s, transform 0.16s var(--ease-out);
 }
 .copy-feedback {
   display: block;
   color: var(--accent);
-  font-size: 11px;
   min-height: 20px;
 }
 .site-footer {
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
-  gap: 30px;
-  padding: 31px 0 40px;
-}
-.site-footer .wordmark-name {
-  font-size: 23px;
-}
-.site-footer .wordmark-suffix {
-  font-size: 7px;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 40px 0;
 }
 .footer-location {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
   color: var(--muted);
   margin-left: auto;
-}
-.location-dot {
-  width: 5px;
-  height: 5px;
-  border: 1px solid var(--muted);
-  border-radius: 50%;
-}
-.footer-name {
-  display: none;
 }
 .skip-link {
   position: fixed;
@@ -902,7 +791,6 @@ svg {
   }
   .desktop-nav a:hover,
   .text-button:hover { color: var(--accent); }
-  .header-contact:hover { border-color: var(--text); background: var(--text); }
   .playback-button:hover,
   .icon-button:hover { color: var(--accent); border-color: var(--accent); }
   .project-select:hover .project-image img { transform: scale(1.02); }
@@ -915,7 +803,6 @@ svg {
   .founder-image:hover img { transform: scale(1.02); }
 }
 .button:active:not(:focus-visible),
-.header-contact:active:not(:focus-visible),
 .playback-button:active:not(:focus-visible),
 .icon-button:active:not(:focus-visible),
 .menu-toggle:active:not(:focus-visible),
@@ -960,12 +847,10 @@ svg {
   background: var(--surface);
   padding: 25px 23px;
   color: var(--muted);
-  font-size: 14px;
   line-height: 1.7;
 }
 .quote-mark {
   display: block;
-  font-size: 38px;
   color: var(--accent);
   height: 33px;
   line-height: 1;
@@ -990,21 +875,17 @@ svg {
 }
 .quote-author p {
   color: var(--text);
-  font-size: 12px;
 }
 .quote-author span {
   display: block;
-  font-size: 10px;
 }
 .quote-source {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  font-size: 9px;
   margin-top: 20px;
 }
 .quote-source a {
-  font-size: 11px;
   color: var(--text);
 }
 .quote-source svg {
@@ -1013,7 +894,6 @@ svg {
 }
 .placeholder-label {
   color: var(--text);
-  font-size: 14px;
 }
 .placeholder-copy {
   margin-top: 13px;
@@ -1028,7 +908,6 @@ svg {
   padding: 12px 16px;
   border: 1px dashed var(--accent);
   color: var(--accent);
-  font-size: 12px;
   margin-bottom: 20px;
 }
 .testimonials-section[data-paused="true"] .testimonial-roll {
@@ -1037,12 +916,6 @@ svg {
 @keyframes testimonial-scroll {
   to {
     transform: translateY(-50%);
-  }
-}
-@media (min-width: 1500px) {
-  .hero {
-    padding-top: 125px;
-    padding-bottom: 104px;
   }
 }
 @media (max-width: 1050px) {
@@ -1056,16 +929,12 @@ svg {
     gap: 24px;
   }
   .service-story { gap: 38px; }
-  .service h3 { font-size: 24px; }
   .project-card {
     width: calc((100% - 24px) / 1.9);
   }
   .about-section {
     grid-template-columns: 240px 1fr;
     gap: 35px;
-  }
-  .about-copy h2 {
-    font-size: 27px;
   }
   .experience ul {
     gap: 13px 21px;
@@ -1087,24 +956,8 @@ svg {
     padding: 6px;
     gap: 12px;
   }
-  .wordmark-name {
-    font-size: 24px;
-  }
-  .wordmark-suffix {
-    font-size: 7px;
-    margin-top: 6px;
-  }
   .desktop-nav {
     display: none;
-  }
-  .header-contact {
-    margin-left: auto;
-    padding: 7px 10px;
-    font-size: 13px;
-    gap: 12px;
-  }
-  .header-contact svg {
-    width: 12px;
   }
   .menu-toggle {
     display: flex;
@@ -1172,7 +1025,6 @@ svg {
     padding: 13px 0;
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
   }
   .mobile-nav a + a {
     border-top: 1px solid var(--border);
@@ -1182,83 +1034,52 @@ svg {
     color: var(--muted);
   }
   .hero {
-    padding-top: 80px;
-    padding-bottom: 44px;
+    padding-top: 72px;
+    padding-bottom: var(--section-space);
   }
   .hero h1 {
-    font-size: clamp(36px, 9.6vw, 48px);
     line-height: 1.1;
-    max-width: 345px;
+    max-width: 22rem;
   }
   .hero-copy {
-    font-size: 16px;
     line-height: 1.75;
     margin-top: 23px;
-    max-width: 340px;
+    max-width: 24rem;
   }
   .hero-actions {
     gap: 22px;
     margin-top: 29px;
     flex-wrap: wrap;
   }
-  .hero-actions .button {
-    min-height: 44px;
-    padding-inline: 16px;
-    gap: 19px;
-    font-size: 13px;
-  }
   .underlined-link {
-    font-size: 13px;
     gap: 9px;
   }
   .underlined-link svg {
     width: 14px;
   }
   .section {
-    padding-block: 36px;
+    padding-block: var(--section-space);
   }
   .section-heading {
     margin-bottom: 27px;
     gap: 15px;
   }
-  h2 {
-    font-size: 26px;
-  }
-  .section-index {
-    font-size: 8px;
-    padding-top: 8px;
-  }
   .service-story { grid-template-columns: 1fr; gap: 24px; }
   .services-intro { position: static; }
-  .service-story.enhanced .services-progress { display: none; }
   .service { min-height: 180px; padding-block: 28px; gap: 10px; }
-  .service-index { font-size: 10px; padding-top: 4px; }
   .service h3 {
-    font-size: 22px;
     margin-bottom: 9px;
   }
   .service p {
-    font-size: 14px;
     line-height: 1.75;
     max-width: none;
-  }
-  .services-section {
-    padding-bottom: 35px;
   }
   .work-section > .section-heading {
     align-items: flex-start;
     margin-bottom: 20px;
   }
-  .work-section > .section-heading h2 {
-    font-size: 25px;
-  }
   .work-section > .section-heading p {
-    font-size: 13px;
     line-height: 1.7;
-    max-width: 230px;
-  }
-  .work-section .section-index {
-    display: none;
   }
   .carousel-toolbar {
     gap: 8px;
@@ -1266,18 +1087,12 @@ svg {
     margin-bottom: 20px;
   }
   .carousel-hint {
-    font-size: 10px;
-    max-width: 145px;
     line-height: 1.65;
-  }
-  .carousel-hint span {
-    display: none;
   }
   .carousel-controls {
     gap: 5px;
   }
   .playback-button {
-    font-size: 10px;
     padding: 5px 9px;
     min-height: 44px;
     gap: 6px;
@@ -1295,28 +1110,14 @@ svg {
   .project-caption {
     padding-top: 15px;
   }
-  .project-title {
-    font-size: 17px;
-  }
-  .project-category {
-    font-size: 11px;
-  }
   .project-image {
     aspect-ratio: 1.8;
   }
   .project-details {
-    min-height: 226px;
-    font-size: 13px;
-  }
-  .project-role {
-    font-size: 11px;
-  }
-  .work-section {
-    padding-bottom: 22px;
+    min-height: 15rem;
   }
   .faq-item summary { padding-block: 23px; gap: 18px; }
-  .faq-item h3 { font-size: 17px; }
-  .faq-answer { font-size: 14px; padding-right: 12px; }
+  .faq-answer { padding-right: 12px; }
   .about-section {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -1328,16 +1129,10 @@ svg {
   .about-copy {
     padding-top: 0;
   }
-  .about-copy > .eyebrow {
-    font-size: 9px;
-    margin-bottom: 12px;
-  }
   .about-copy h2 {
-    font-size: 26px;
     margin-bottom: 17px;
   }
   .about-copy > p {
-    font-size: 14px;
     line-height: 1.85;
   }
   .experience {
@@ -1345,29 +1140,20 @@ svg {
   }
   .experience ul {
     gap: 16px 24px;
-    font-size: 12px;
     max-width: 330px;
   }
   .contact-section {
-    padding-block: 48px 32px;
-  }
-  .contact-section > .eyebrow {
-    font-size: 8px;
-    margin-bottom: 20px;
+    padding-block: var(--section-space);
   }
   .contact-section h2 {
-    font-size: 29px;
     max-width: 340px;
     margin-inline: auto;
-    line-height: 1.3;
   }
   .contact-section > p {
-    font-size: 15px;
-    max-width: 280px;
+    max-width: 26rem;
     margin: 16px auto 0;
   }
   .contact-section .button {
-    font-size: 13px;
     gap: 24px;
     margin-top: 25px;
   }
@@ -1375,11 +1161,7 @@ svg {
     padding-block: 28px 34px;
     gap: 16px;
   }
-  .site-footer .wordmark-name {
-    font-size: 22px;
-  }
   .footer-location {
-    font-size: 9px;
     gap: 6px;
   }
   .testimonial-wall {
@@ -1408,17 +1190,8 @@ svg {
     scroll-snap-align: start;
     min-width: 0;
   }
-  .testimonials-section h2 {
-    font-size: 27px;
-  }
-  .testimonials-section .eyebrow {
-    font-size: 8px;
-  }
   .quote-card.placeholder-card {
     padding: 25px;
-  }
-  .preview-notice {
-    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1438,7 +1211,6 @@ svg {
   /* Do not leave static hover/pressed transforms active in reduced motion. */
   .button,
   .button svg,
-  .header-contact,
   .underlined-link svg,
   .project-details a svg,
   .playback-button,

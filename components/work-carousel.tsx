@@ -109,8 +109,7 @@ export function WorkCarousel() {
     >
       <div className="carousel-toolbar">
         <p className="carousel-hint">
-          A few things we’ve helped bring to life.
-          <span> Hover or tap to explore.</span>
+          Hover or tap to explore.
         </p>
         <div className="carousel-controls">
           <button
@@ -214,12 +213,6 @@ export function WorkCarousel() {
                   <span className="project-caption">
                     <span>
                       <span className="project-title">{project.title}</span>
-                      <span className="project-category">
-                        {project.category}
-                      </span>
-                    </span>
-                    <span className="project-number">
-                      {String(index + 1).padStart(2, "0")}
                     </span>
                   </span>
                 </button>

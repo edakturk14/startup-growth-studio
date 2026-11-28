@@ -42,6 +42,7 @@ export function Header({ showTestimonials }: { showTestimonials: boolean }) {
       ? [{ href: "#testimonials", label: "Testimonials" }]
       : []),
     { href: "#about", label: "About" },
+    { href: "#contact", label: "Contact" },
   ];
 
   useEffect(() => {
@@ -92,13 +93,6 @@ export function Header({ showTestimonials }: { showTestimonials: boolean }) {
           </a>
         ))}
       </nav>
-      <a
-        className="header-contact"
-        href="#contact"
-        onClick={() => setOpen(false)}
-      >
-        Let’s talk
-      </a>
       <button
         ref={menuButton}
         className="menu-toggle"
@@ -123,7 +117,7 @@ export function Header({ showTestimonials }: { showTestimonials: boolean }) {
         ))}
       </nav>
       <noscript>
-        <style>{`.menu-toggle { display:none } @media(max-width:700px){.desktop-nav{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}.header-contact{display:none}.site-header{gap:16px}}`}</style>
+        <style>{`.menu-toggle { display:none } @media(max-width:700px){.desktop-nav{display:flex;flex-wrap:wrap;gap:12px}.site-header{gap:16px;flex-wrap:wrap}}`}</style>
       </noscript>
     </header>
   );
