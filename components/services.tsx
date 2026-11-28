@@ -65,7 +65,7 @@ export function Services() {
             key={service.title}
           >
             <div>
-              <h3>{service.title}</h3>
+              <h3>{service.title.replace(/ & /g, " &\u00a0")}</h3>
               <p>{service.description}</p>
             </div>
           </article>
