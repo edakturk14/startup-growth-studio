@@ -35,6 +35,9 @@ export function WorkCarousel() {
   const detailsVisible =
     manualPause || preferencePaused || hovered !== null || focused !== null;
   const paused = detailsVisible || !visible || !tabVisible;
+  // Scrolling can move another card under a stationary pointer. Keyboard focus
+  // still owns the revealed details until it leaves the card.
+  const displayedProject = focused ?? selected;
 
   useEffect(() => {
     setMotionOptIn(false);
@@ -85,9 +88,10 @@ export function WorkCarousel() {
     // Restore Embla's normal scroll body before setting a navigation target.
     api.plugins().autoScroll?.stop();
     pointerSelectionPending.current = false;
-    const next =
-      (api.selectedScrollSnap() + direction + projects.length) %
-      projects.length;
+    const current = moveFocus && focused !== null
+      ? focused
+      : api.selectedScrollSnap();
+    const next = (current + direction + projects.length) % projects.length;
     setManualPause(true);
     setSelected(next);
     setPosition(next);
@@ -161,7 +165,7 @@ export function WorkCarousel() {
       >
         <div className="project-track">
           {projects.map((project, index) => {
-            const show = !api || (index === selected && detailsVisible);
+            const show = !api || (index === displayedProject && detailsVisible);
             return (
               <article
                 key={project.id}
