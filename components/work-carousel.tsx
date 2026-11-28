@@ -162,8 +162,8 @@ export function WorkCarousel() {
       >
         <div className="project-track">
           {projects.map((project, index) => {
-            // Hover can reveal another card without hiding a focused link.
-            const show = !api || index === focused ||
+            // Hover and focus each own their panel, independently of selection.
+            const show = !api || index === focused || index === hovered ||
               (index === selected && detailsVisible);
             return (
               <article
