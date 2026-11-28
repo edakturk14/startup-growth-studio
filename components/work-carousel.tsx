@@ -18,7 +18,6 @@ export function WorkCarousel() {
   const [selected, setSelected] = useState(0);
   const [position, setPosition] = useState(0);
   const pointerSelectionPending = useRef(false);
-  const keyboardNavigation = useRef(false);
   const [viewport, api] = useEmblaCarousel(
     { loop: true, dragFree: true, align: "start", containScroll: false },
     [
@@ -83,7 +82,6 @@ export function WorkCarousel() {
 
   function navigate(direction: number, immediate = false, moveFocus = false) {
     if (!api) return;
-    keyboardNavigation.current = moveFocus;
     // Restore Embla's normal scroll body before setting a navigation target.
     api.plugins().autoScroll?.stop();
     pointerSelectionPending.current = false;
@@ -100,13 +98,6 @@ export function WorkCarousel() {
         ?.querySelectorAll<HTMLButtonElement>(".project-select")
         [next]?.focus({ preventScroll: true });
     }
-  }
-
-  function previewProject(index: number) {
-    keyboardNavigation.current = false;
-    pointerSelectionPending.current = false;
-    setHovered(index);
-    setSelected(index);
   }
 
   return (
@@ -171,7 +162,9 @@ export function WorkCarousel() {
       >
         <div className="project-track">
           {projects.map((project, index) => {
-            const show = !api || (index === selected && detailsVisible);
+            // Hover can reveal another card without hiding a focused link.
+            const show = !api || index === focused ||
+              (index === selected && detailsVisible);
             return (
               <article
                 key={project.id}
@@ -180,20 +173,12 @@ export function WorkCarousel() {
                   if (
                     !window.matchMedia("(hover: hover) and (pointer: fine)").matches
                   ) return;
-                  // A keyboard scroll can move a card under a stationary mouse.
-                  if (!keyboardNavigation.current) previewProject(index);
-                }}
-                onPointerMove={(event) => {
-                  if (
-                    keyboardNavigation.current &&
-                    event.pointerType === "mouse" &&
-                    (event.movementX !== 0 || event.movementY !== 0)
-                  ) previewProject(index);
+                  pointerSelectionPending.current = false;
+                  setHovered(index);
+                  setSelected(index);
                 }}
                 onMouseLeave={() => setHovered(null)}
-                onFocusCapture={(event) => {
-                  keyboardNavigation.current = (event.target as HTMLElement)
-                    .matches(":focus-visible");
+                onFocusCapture={() => {
                   pointerSelectionPending.current = false;
                   setFocused(index);
                   setSelected(index);
@@ -208,7 +193,6 @@ export function WorkCarousel() {
                 <button
                   className="project-select"
                   onClick={() => {
-                    keyboardNavigation.current = false;
                     pointerSelectionPending.current = false;
                     setSelected(index);
                     setManualPause(true);
